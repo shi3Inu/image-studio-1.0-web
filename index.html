@@ -191,7 +191,6 @@ const BUNDLED_FONTS = [{"family":"IBM Plex Sans","desc":{"weight":"100 700","str
   .setRow.dis{opacity:.4;cursor:not-allowed}
   .setRow.setDanger .setLbl{color:var(--red)}
   .setSep{height:1px;background:var(--separator);margin:5px 6px}
-  .setCredit{padding:6px 10px 4px;font-size:var(--fs-caption);letter-spacing:var(--ls-caption);color:var(--text-2);text-align:center;line-height:1.35;user-select:none}
   @media (prefers-reduced-motion: reduce){#settingsMenu{transition:opacity var(--dur-fast) linear}@starting-style{#settingsMenu{transform:none}}}
   .pickBtn:disabled:hover{background:var(--fill)}
   .ico{width:17px;height:17px;flex:none;display:inline-block}
@@ -1234,6 +1233,25 @@ const BUNDLED_FONTS = [{"family":"IBM Plex Sans","desc":{"weight":"100 700","str
   .fsCheck{position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:50%;background:var(--accent-solid);color:var(--on-accent);font-size:10px;font-weight:700;line-height:16px;display:none}
   .fsCard.on .fsCheck{display:block}
   .fsCard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .frameColorWrap{margin-top:10px}
+  .frameColorHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .frameColorHead label{margin:0}
+  .frameColorHex{font-size:var(--fs-caption);font-family:var(--mono,ui-monospace,monospace);color:var(--text-2);letter-spacing:var(--ls-caption)}
+  .frameColorBody{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;transition:opacity var(--dur-fast) ease}
+  .frameColorBody.is-off{opacity:.5;cursor:default}
+  @media (prefers-reduced-motion: reduce){.frameColorBody{transition:none}}
+  .frameColorSwatches{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .fcSwatch{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--border-ctl);cursor:pointer;flex:none;transition:transform var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
+  .fcSwatch:hover{transform:scale(1.08)}
+  .fcSwatch.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+  .fcSwatch:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .frameColorPick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0;border-radius:50%;border:1px solid var(--border-ctl);cursor:pointer;flex:none;overflow:hidden;transition:transform var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
+  .frameColorPick:hover{transform:scale(1.08)}
+  .frameColorPick.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+  .frameColorPick:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+  .frameColorPick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;border:0}
+  .frameColorWheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(#ff3b30,#ff9500,#ffcc00,#34c759,#00c7be,#007aff,#5856d6,#af52de,#ff2d55,#ff3b30)}
+  .frameColorHint{font-size:var(--fs-caption);color:var(--text-2);letter-spacing:var(--ls-caption);margin-top:4px}
   /* ===== Cấu hình xuất ảnh (P28) ===== */
   .viewSeg.seg4::before{width:calc((100% - 8px) / 4);transform:translateX(calc(var(--i, 0) * 100%))}
   .viewSeg.seg4 button{font-size:var(--fs-footnote);padding:7px 2px}
@@ -1278,17 +1296,19 @@ const BUNDLED_FONTS = [{"family":"IBM Plex Sans","desc":{"weight":"100 700","str
   .bnBadge{position:absolute;left:3px;bottom:3px;z-index:2;width:16px;height:16px;border-radius:50%;background:var(--surface);color:var(--text);box-shadow:var(--shadow-1);display:flex;align-items:center;justify-content:center}
   .bnBadge svg{width:10px;height:10px}
   .half:has(.bnBadge){position:relative}
-  /* ===== Hàng thanh kéo + nút Sắp xếp (P32) ===== */
-  .stripBar{flex:none;display:flex;align-items:center;gap:8px;width:100%;min-height:22px;
+  /* ===== Hàng thanh kéo + nút Sắp xếp + Đặt lại (P32) ===== */
+  .stripBar{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;width:100%;min-height:22px;
     max-width:min(100%, calc((100vh - var(--head) - var(--stageRest) - var(--stripH)) * 1.5))}
+  body:not([data-mode=camera]):not(:has(#slideStrip:not([hidden]))) .stripBar{
+    max-width:min(100%, calc((100vh - var(--head) - 150px) * var(--ar, 1.5)))}
   .stripBar[hidden]{display:none}
   .stripBar .stripResizer{flex:1;width:auto;max-width:none}
-  .sortBtn{flex:none;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:0;border-radius:var(--r-sm);background:var(--fill);color:var(--text-2);
+  .sortBtn,.stripActBtn{flex:none;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:0;border-radius:var(--r-sm);background:var(--fill);color:var(--text-2);
     font-size:var(--fs-caption);font-weight:600;letter-spacing:var(--ls-caption);white-space:nowrap;cursor:pointer}
-  .sortBtn svg{flex:none;width:13px;height:13px}
-  .sortBtn:hover:not(:disabled){color:var(--text);background:var(--separator)}
-  .sortBtn:disabled{opacity:.45;cursor:default}
-  .sortBtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .sortBtn svg,.stripActBtn svg{flex:none;width:13px;height:13px}
+  .sortBtn:hover:not(:disabled),.stripActBtn:hover:not(:disabled){color:var(--text);background:var(--separator)}
+  .sortBtn:disabled,.stripActBtn:disabled{opacity:.45;cursor:default}
+  .sortBtn:focus-visible,.stripActBtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .sortCondRight{display:flex;align-items:center;gap:10px}
   .sortCondHead .sortBtn{background:color-mix(in srgb, currentColor 14%, transparent);color:inherit;height:24px}
   .sortCondHead .sortBtn:hover:not(:disabled){background:color-mix(in srgb, currentColor 24%, transparent);color:inherit}
@@ -1528,8 +1548,6 @@ const BUNDLED_FONTS = [{"family":"IBM Plex Sans","desc":{"weight":"100 700","str
         <div class="setSep" role="separator"></div>
         <div class="setRow" role="menuitem"><button class="pickBtn" id="saveDefaultsBtn"><svg class="lucide lucide-save" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></button><span class="setLbl" id="saveDefLbl"></span></div>
         <div class="setRow setDanger" role="menuitem"><button class="pickBtn" id="resetDefaultsBtn">↺</button><span class="setLbl" id="resetDefLbl"></span></div>
-        <div class="setSep" role="separator"></div>
-        <div class="setCredit">Image Studio Ver 1.0 · Thành Nam_Sforum_MKT</div>
       </div>
     </div>
   </div>
@@ -1872,6 +1890,20 @@ const BUNDLED_FONTS = [{"family":"IBM Plex Sans","desc":{"weight":"100 700","str
               <div class="num"><input type="number" id="glassTintN" min="0" max="100" value="15"></div><span class="unit">%</span></div>
           </div>
         </details>
+        <div class="frameColorWrap" id="frameColorWrap">
+          <div class="frameColorHead">
+            <label id="frameColorLbl" data-t="frameColorLabel"></label>
+            <span class="frameColorHex" id="frameColorHex"></span>
+          </div>
+          <div class="frameColorBody" id="frameColorBody">
+            <div class="frameColorSwatches" id="frameColorSwatches" role="radiogroup"></div>
+            <label class="frameColorPick" id="frameColorPickLbl" data-t-title="frameColorCustom">
+              <input type="color" id="frameColorPicker" value="#EFE4CF">
+              <span class="frameColorWheel" aria-hidden="true"></span>
+            </label>
+          </div>
+          <div class="frameColorHint" id="frameColorHint" data-t="frameColorGlassHint" hidden></div>
+        </div>
       </div>
     </details>
     <details class="sec ptStyle" id="secGrid">
@@ -2059,6 +2091,7 @@ const BUNDLED_FONTS = [{"family":"IBM Plex Sans","desc":{"weight":"100 700","str
     <div class="stripBar" id="stripBar" hidden>
       <div class="stripResizer" id="stripResizer" hidden></div>
       <button type="button" class="sortBtn" id="stripSortBtn" aria-haspopup="listbox" aria-expanded="false"><svg class="lucide lucide-arrow-up-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg><span data-t="sortBtn"></span></button>
+      <button type="button" class="stripActBtn" id="stripResetBtn" data-t-title="resetFmtTip"><svg class="lucide lucide-rotate-ccw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-t="resetFmtBtn"></span></button>
     </div>
     <div class="slideStrip" id="slideStrip" hidden></div>
   </div>
@@ -2188,6 +2221,7 @@ const I18N = {
     stDirErr:'Trình duyệt không cho ghi vào thư mục này, ảnh sẽ tải về như thường lệ.',
     stSavedTo:'Đã lưu {n} ảnh vào thư mục “{d}”.',
     sortBtn:'Sắp xếp', sortCritName:'Tên file', sortCritTime:'Thời gian chụp', sortCritFocal:'Tiêu cự', sortDirAsc:'Tăng dần', sortDirDesc:'Giảm dần', sortNow:'Sắp xếp ngay', sortMenuLabel:'Sắp xếp ảnh',
+    resetFmtBtn:'Đặt lại', resetFmtTip:'Đặt lại định dạng về ban đầu (giữ nguyên ảnh)', stResetFmtDone:'Đã đặt lại định dạng, nhấn Ctrl+Z để hoàn tác', stUndoDone:'Đã hoàn tác', stRedoDone:'Đã làm lại',
     undoSort:'Đã sắp xếp {n} khung', stSortNoChange:'Thứ tự đã đúng, không có gì để đổi.', stSortedPool:'Đã sắp xếp {n} ảnh trong kho.', stSortedBox:'Đã sắp xếp {n} khung của điều kiện này.',
     autoBannerLabel:'Tự gỡ banner watermark khi nhập ảnh', bnRemoved:'Đã gỡ banner · {from} → {to}', bnKept:'Banner đang được giữ', bnUndo:'Hoàn tác', bnRedo:'Gỡ lại', stBannerRemoved:'Đã gỡ banner ở {n}/{m} ảnh',
     fmtJpg:'JPG', fmtWebp:'WebP', fmtPng:'PNG', fmtLabel:'Định dạng ảnh xuất',
@@ -2277,6 +2311,7 @@ const I18N = {
     zoomApplyConfirmFallback:'Áp dụng “{name}” cho {n} ảnh khác ở cùng vị trí, cùng tiêu cự {focal} (chưa rõ tên máy gốc từ EXIF)?',
     stZoomApplyAllDone:'Đã áp nhãn tiêu cự “{name}” cho {n} ảnh khác.',
     glassSec:'Khung ảnh', glassShow:'Bật hiệu ứng kính mờ', frameShow:'Bật khung ảnh (tắt = ảnh gốc, không viền, không chữ)', frameStyleLabel:'Kiểu khung', fsBottom:'Chỉ viền dưới', fsAll:'Viền 4 cạnh', glassFxSec:'Hiệu ứng kính mờ', glassWLabel:'Độ dày viền (trên/trái/phải)',
+    frameColorLabel:'Màu khung', frameColorCustom:'Chọn màu tuỳ chỉnh', frameColorGlassHint:'Tắt hiệu ứng kính để chọn màu khung',
     glassInsetLabel:'Thụt lề chữ (ảnh ngang)', glassInsetPLabel:'Thụt lề chữ (ảnh dọc)', glassBottomLabel:'Độ dày viền dưới (tên máy + thông số)', glassBlurLabel:'Độ mờ kính', glassTintLabel:'Độ đục lớp màu phủ',
     bannerHLabel:'Chiều cao banner tiêu đề',
     infoHLabel:'Cỡ chữ khối tên máy + EXIF (Ảnh dọc)', infoHLandLabel:'Cỡ chữ khối tên máy + EXIF (Ảnh ngang)',
@@ -2371,6 +2406,7 @@ const I18N = {
     stDirErr:'The browser cannot write to that folder, files will download normally.',
     stSavedTo:'Saved {n} images to “{d}”.',
     sortBtn:'Sort', sortCritName:'File name', sortCritTime:'Capture time', sortCritFocal:'Focal length', sortDirAsc:'Ascending', sortDirDesc:'Descending', sortNow:'Sort now', sortMenuLabel:'Sort photos',
+    resetFmtBtn:'Reset', resetFmtTip:'Reset formatting to initial defaults (keeps photos)', stResetFmtDone:'Formatting reset, press Ctrl+Z to undo', stUndoDone:'Undone', stRedoDone:'Redone',
     undoSort:'Sorted {n} frames', stSortNoChange:'Already in this order — nothing to change.', stSortedPool:'Sorted {n} photos in the pool.', stSortedBox:'Sorted {n} frames of this condition.',
     autoBannerLabel:'Auto-remove watermark banner on import', bnRemoved:'Banner removed · {from} → {to}', bnKept:'Banner kept', bnUndo:'Undo', bnRedo:'Remove again', stBannerRemoved:'Removed the banner from {n}/{m} photos',
     fmtJpg:'JPG', fmtWebp:'WebP', fmtPng:'PNG', fmtLabel:'Export format',
@@ -2460,6 +2496,7 @@ const I18N = {
     zoomApplyConfirmFallback:'Apply “{name}” to {n} other photo(s) in the same position, at {focal} (no EXIF device name)?',
     stZoomApplyAllDone:'Applied zoom label “{name}” to {n} other photo(s).',
     glassSec:'Photo frame', glassShow:'Enable frosted glass', frameShow:'Show photo frame (off = original photo, no border, no text)', frameStyleLabel:'Frame style', fsBottom:'Bottom border only', fsAll:'Border on 4 sides', glassFxSec:'Frosted glass effect', glassWLabel:'Frame thickness (top/left/right)',
+    frameColorLabel:'Frame color', frameColorCustom:'Custom color', frameColorGlassHint:'Turn off glass effect to pick frame color',
     glassInsetLabel:'Text inset (landscape)', glassInsetPLabel:'Text inset (portrait)', glassBottomLabel:'Bottom frame thickness (device + specs)', glassBlurLabel:'Glass blur', glassTintLabel:'Tint opacity',
     bannerHLabel:'Title banner height',
     infoHLabel:'Device name + EXIF text size (Portrait)', infoHLandLabel:'Device name + EXIF text size (Landscape)',
@@ -2591,7 +2628,7 @@ const MODES = {
     short:{ vi:'Camera', en:'Camera' }, cls:'camera', layout:'compare', maxShots:2,
     chipKey:{ vi:'Tên máy', en:'Device name' },
     defaults:{ fit:'full', mg:1, ly:78, pw:36.5, bannerH:9, infoH:10, infoHLand:10, viewMode:'single',
-      glassOn:true, glassW:3, glassBottom:9, glassBlur:20, glassTint:15, glassInset:3, glassInsetP:4, frameOn:true, frameStyle:'bottom', autoBanner:true },
+      glassOn:true, glassW:3, glassBottom:9, glassBlur:20, glassTint:15, glassInset:3, glassInsetP:4, frameOn:true, frameStyle:'bottom', frameColorDay:'', frameColorNight:'', autoBanner:true },
     boxes:[
       { title:'Điều kiện đủ sáng', shortLabel:'Đủ sáng', suffix:'camera-sang', tabBg:COND.day, condition:'day',
         titleFont:'IBM Plex Sans', titleSize:40, titleB:true },
@@ -2626,7 +2663,30 @@ const SHADOW_KEYS = ['shT','shS','shB','shAng','shDist'];   // + shCol (#rrggbb)
    LAYOUT_KEYS, nhưng tách riêng vì các chế độ khác không có các khoá này;
    GLASS_DEFAULTS là giá trị dự phòng khi layout chưa có khoá tương ứng. */
 const GLASS_KEYS = ['glassW','glassBottom','glassBlur','glassTint','glassInset','glassInsetP'];
-const GLASS_DEFAULTS = { glassOn:true, glassW:3, glassBottom:9, glassBlur:20, glassTint:15, glassInset:3, glassInsetP:4, frameOn:true, frameStyle:'bottom', frameText:'auto' };
+const GLASS_DEFAULTS = { glassOn:true, glassW:3, glassBottom:9, glassBlur:20, glassTint:15, glassInset:3, glassInsetP:4, frameOn:true, frameStyle:'bottom', frameText:'auto', frameColorDay:'', frameColorNight:'' };
+const FRAME_COLOR_PRESETS = {
+  day: [
+    { hex: '#EFE4CF', vi: 'Be ấm (mặc định)', en: 'Warm beige (default)' },
+    { hex: '#FFFFFF', vi: 'Trắng tinh', en: 'Pure white' },
+    { hex: '#F5F3EE', vi: 'Trắng ngà', en: 'Ivory paper' },
+    { hex: '#E8EBF0', vi: 'Xám sương', en: 'Mist gray' },
+    { hex: '#E4EEF7', vi: 'Xanh băng nhạt', en: 'Ice blue' },
+    { hex: '#1C1E22', vi: 'Than chì', en: 'Charcoal' }
+  ],
+  night: [
+    { hex: '#1E2A47', vi: 'Navy đêm (mặc định)', en: 'Night navy (default)' },
+    { hex: '#0B0C0E', vi: 'Đen tuyền', en: 'Jet black' },
+    { hex: '#181A1F', vi: 'Đen than', en: 'Charcoal black' },
+    { hex: '#262930', vi: 'Xám đá đậm', en: 'Dark slate' },
+    { hex: '#121C2B', vi: 'Xanh đen sâu', en: 'Deep midnight' },
+    { hex: '#241D1A', vi: 'Nâu trầm', en: 'Espresso' }
+  ]
+};
+function frameColorFor(box, L = S()?.layout || {}) {
+  const isDay = !box || box.condition !== 'night';
+  const custom = isDay ? L.frameColorDay : L.frameColorNight;
+  return (custom && /^#[0-9a-f]{6}$/i.test(custom) ? custom : (isDay ? COND.day : COND.night)).toUpperCase();
+}
 /* Banner kính mờ (chỉ Camera mode · So sánh) — cùng cách lưu như GLASS_KEYS. Mặc định giữ
    đúng giao diện của bản giá trị cố định trước đó: blur = max(6, 22% cao banner) ở banner 9%
    (800×9% = 72px → 15.8 ≈ 16px), tint 35%, lớp phủ tương phản 50%. */
@@ -3225,7 +3285,7 @@ async function startMode(key, fromTab) {
 /* ===================== SLIDER + Ô SỐ ===================== */
 function bindSlider(id, cb, store) {
   const s = $(id), n = $(id + 'N');
-  const apply = v => { s.value = v; if (store && mode) S().layout[id] = v; cb(v); };
+  const apply = v => { pushHistoryDebounced('sl:' + id); s.value = v; if (store && mode) S().layout[id] = v; cb(v); };
   s.addEventListener('input', () => { n.value = s.value; apply(+s.value); });
   n.addEventListener('input', () => {           // không kẹp min/max khi đang gõ dở
     if (n.value === '' || n.value === '-') return;
@@ -3244,7 +3304,7 @@ SHADOW_KEYS.forEach(id => bindSlider(id, draw, false));
 // Độ dày viền đổi tỉ lệ khung xuất → vẽ lại cả dải thumbnail slide (mục 9).
 GLASS_KEYS.forEach(id => bindSlider(id, () => { draw(); renderSlideStrip(); }, true));
 BANNER_GLASS_KEYS.forEach(id => bindSlider(id, draw, true));
-$('shOn').onchange = draw;
+$('shOn').onchange = e => { if (e && e.isTrusted) pushHistory(); draw(); };
 /* Khung ảnh (P27): frameOn bật/tắt TOÀN BỘ khung (tắt = ảnh gốc, không viền, không chữ); frameStyle 'all' | 'bottom'; glassOn = bật/tắt hiệu ứng kính */
 function syncFrameUI() {
   if (!mode) return;
@@ -3254,24 +3314,59 @@ function syncFrameUI() {
   document.querySelectorAll('#frameTextBar button').forEach((b2, i) => { const on2 = b2.dataset.ft === ft; b2.classList.toggle('on', on2); b2.setAttribute('aria-checked', String(on2)); if (on2) $('frameTextBar').style.setProperty('--i', i); });
   $('glassWRow').hidden = st !== 'all';
   $('glassInsetRow').hidden = st !== 'bottom';   // thụt lề chữ chỉ có ở kiểu "chỉ viền dưới"   // độ dày viền trên/trái/phải chỉ có ở kiểu 4 cạnh
+  const b = curBox(), isDay = !b || b.condition !== 'night', glassOn = L.glassOn !== false;
+  const curHex = frameColorFor(b, L);
+  const presets = isDay ? FRAME_COLOR_PRESETS.day : FRAME_COLOR_PRESETS.night;
+  const swEl = $('frameColorSwatches');
+  if (swEl) {
+    swEl.innerHTML = presets.map(p => {
+      const sel = p.hex === curHex;
+      const lbl = p[lang] || p.vi;
+      return `<button type="button" class="fcSwatch${sel ? ' on' : ''}" data-fc="${p.hex}" style="background:${p.hex}" title="${lbl} (${p.hex})" aria-label="${lbl}" role="radio" aria-checked="${sel}"></button>`;
+    }).join('');
+    swEl.setAttribute('aria-label', t('frameColorLabel'));
+  }
+  if ($('frameColorPicker')) $('frameColorPicker').value = curHex;
+  if ($('frameColorHex')) $('frameColorHex').textContent = curHex;
+  if ($('frameColorPickLbl')) $('frameColorPickLbl').classList.toggle('on', !presets.some(p => p.hex === curHex));
+  const bodyEl = $('frameColorBody'), hintEl = $('frameColorHint');
+  if (bodyEl) { bodyEl.inert = glassOn; bodyEl.classList.toggle('is-off', glassOn); }
+  if (hintEl) hintEl.hidden = !glassOn;
   syncSwitchBlocks();
 }
 const frameRedraw = () => { syncFrameUI(); draw(); renderSlideStrip(); };
-$('frameOn').onchange = () => { if (mode) S().layout.frameOn = $('frameOn').checked; frameRedraw(); };
+function setFrameColor(hex, debounced = false) {
+  if (!mode || !S()) return;
+  const b = curBox(), isDay = !b || b.condition !== 'night';
+  const defHex = (isDay ? COND.day : COND.night).toUpperCase();
+  const norm = String(hex || '').toUpperCase();
+  const val = norm === defHex ? '' : norm;
+  if (debounced) pushHistoryDebounced('frameColor');
+  else pushHistory();
+  S().layout[isDay ? 'frameColorDay' : 'frameColorNight'] = val;
+  frameRedraw();
+}
+$('frameColorSwatches').addEventListener('click', e => {
+  const btn = e.target.closest('[data-fc]'); if (!btn) return;
+  setFrameColor(btn.dataset.fc, false);
+});
+$('frameColorPicker').addEventListener('input', e => setFrameColor(e.target.value, true));
+$('frameOn').onchange = () => { pushHistory(); if (mode) S().layout.frameOn = $('frameOn').checked; frameRedraw(); };
 $('frameTextBar').addEventListener('click', e => {
   const b = e.target.closest('[data-ft]'); if (!b || !mode) return;
-  S().layout.frameText = b.dataset.ft; frameRedraw();
+  pushHistory(); S().layout.frameText = b.dataset.ft; frameRedraw();
 });
 $('frameStyles').addEventListener('click', e => {
   const b = e.target.closest('.fsCard'); if (!b || !mode) return;
-  S().layout.frameStyle = b.dataset.fs; frameRedraw();
+  pushHistory(); S().layout.frameStyle = b.dataset.fs; frameRedraw();
 });
 $('autoBanner').onchange = () => { if (mode && sessions[mode]) S().layout.autoBanner = $('autoBanner').checked; };   // chỉ ảnh nhập SAU đó
-$('glassOn').onchange = () => { if (mode) S().layout.glassOn = $('glassOn').checked; syncFrameUI(); draw(); };
+$('glassOn').onchange = () => { pushHistory(); if (mode) S().layout.glassOn = $('glassOn').checked; frameRedraw(); };
 $('showShots').onchange = draw;
 /* Bấm công tắc trong hàng tiêu đề không được kéo theo việc đóng/mở mục */
 ['hideShotsWrap', 'shOnWrap', 'frameOnWrap', 'glassOnWrap', 'showBannerWrap', 'wmEnabledWrap', 'gridOnWrap', 'bannerGlassWrap', 'pillSizeOnWrap', 'pillGlassOnWrap'].forEach(id => $(id).addEventListener('click', e => e.stopPropagation()));
 $('fit').addEventListener('change', () => {
+  pushHistory();
   const v = $('fit').value;
   $('marginBox').hidden = v === 'full';
   if (mode) S().layout.fit = v;
@@ -3280,13 +3375,15 @@ $('fit').addEventListener('change', () => {
   renderBoxPanel();
   draw();
 });
-$('showIcon').addEventListener('change', () => { if (mode) S().layout.showIcon = $('showIcon').checked; draw(); });
+$('showIcon').addEventListener('change', () => { pushHistory(); if (mode) S().layout.showIcon = $('showIcon').checked; draw(); });
 $('bannerGlass').addEventListener('change', () => {
+  pushHistory();
   if (mode) S().layout.bannerGlass = $('bannerGlass').checked;
   syncViewModeUI();
   draw();
 });
 $('showBanner').addEventListener('change', () => {
+  pushHistory();
   if (mode) S().layout.showBanner = $('showBanner').checked;
   syncViewModeUI();
   draw();
@@ -3425,10 +3522,11 @@ function syncRowExtrasUI() {
   $('pillGlassChip').checked = L.pillGlassChip !== false;
   syncSwitchBlocks();
 }
-$('soloOn').addEventListener('change', () => { if (!mode) return; S().layout.soloOn = $('soloOn').checked; renderBoxPanel(); draw(); });
+$('soloOn').addEventListener('change', () => { if (!mode) return; pushHistory(); S().layout.soloOn = $('soloOn').checked; renderBoxPanel(); draw(); });
 [['pillSizeOn', 'pillSizeOn'], ['pillGlassOn', 'pillGlassOn'], ['pillGlassChip', 'pillGlassChip']].forEach(([id, key]) => {
   $(id).addEventListener('change', () => {
     if (!mode) return;
+    pushHistory();
     S().layout[key] = $(id).checked;
     syncRowExtrasUI();
     draw();
@@ -3506,6 +3604,7 @@ SHADOW_KEYS.forEach(id => { $(id).addEventListener('input', shClearPre); $(id + 
 $('shOn').addEventListener('change', syncShadowUI);
 function shSetNum(id, v) { $(id).value = v; $(id + 'N').value = v; }
 function shApplyPreset(pr) {                                                   // pr = mục SH_PRESETS | 'none'
+  pushHistory();
   if (pr === 'none') { $('shOn').checked = false; $('shOn').dispatchEvent(new Event('change', { bubbles: true })); $('shPre').value = ''; }
   else {
     shSetNum('shT', 60); shSetNum('shS', 100); shSetNum('shB', pr.blur); shSetNum('shDist', pr.dist); shSetNum('shAng', pr.ang);
@@ -3514,7 +3613,7 @@ function shApplyPreset(pr) {                                                   /
   }
   syncShadowUI(); draw();
 }
-function shSetColor(hex) { $('shCol').value = hex.toUpperCase(); shClearPre(); draw(); }
+function shSetColor(hex) { pushHistory(); $('shCol').value = hex.toUpperCase(); shClearPre(); draw(); }
 
 /* Popup dùng chung cho Preset + bảng Màu (#fxPop): bung từ nút gọi, Esc/ra ngoài/Tab đóng, mũi tên di chuyển trong lưới, focus quay về nút. */
 let fxState = null;   // { btn, rows: [[el…]…], cur:[r,c] }
@@ -4617,6 +4716,7 @@ function renderTabs() {
   $('boxIndicator').title = seg ? t('condSwitchHint') : '';
   syncSaveLabel();     // P42: nhãn nút "Xuất ảnh đang chọn (x)"
   syncBattKindUI();   // P41: thẻ "Loại bài" của Pin & Sạc luôn khớp S().active (khôi phục dự án, đặt lại, đổi chế độ…)
+  if (typeof syncFrameUI === 'function' && mode === 'camera') syncFrameUI();
 }
 /* Ở layout 'compare' (Camera mode), mũi tên "‹ ›" giờ chuyển SLIDE trong
    cùng 1 điều kiện thay vì chuyển điều kiện (việc đó đã có sẵn 2 nút tab
@@ -6062,8 +6162,9 @@ function renderBoxPanel(opts = {}) {
   }
   const onEdit = e => {
     const x = e.target; if (!x.dataset.k) return;
-    const v = x.type === 'checkbox' ? x.checked : (x.type === 'number' ? +x.value : x.value);
     const idx = +x.dataset.i;
+    pushHistoryDebounced('box:' + idx + ':' + x.dataset.k);
+    const v = x.type === 'checkbox' ? x.checked : (x.type === 'number' ? +x.value : x.value);
     if (x.dataset.k === 'font') {
       // Dropdown font dùng chung trong panel bên: áp nhanh cho MỌI dòng chữ
       // của ảnh này cùng lúc — muốn tách riêng từng dòng thì bấm thẳng vào
@@ -6108,7 +6209,8 @@ function slideThumbAr(sl) {
 }
 function singleThumbHtml(sl) {
   const s = sl.shots[0]; if (!s) return '<div class="half"></div>';
-  const g = singleGeomOf(s), [r, gg, bb] = edgeTint(s.img);
+  const glassOn = (S().layout.glassOn ?? GLASS_DEFAULTS.glassOn) !== false;
+  const g = singleGeomOf(s), [r, gg, bb] = glassOn ? edgeTint(s.img) : hexToRgb(frameColorFor(curBox(), S().layout));
   const pct = v => (v * 100).toFixed(2) + '%';
   return `<div class="half" style="background:rgb(${r},${gg},${bb})"><img src="${thumbOf(s)}" ${THUMB_ATTRS}
     style="left:${pct(g.side / g.cw)};top:${pct(g.side / g.ch)};width:${pct(g.pw / g.cw)};height:${pct(g.ph / g.ch)}"></div>`;
@@ -6153,9 +6255,10 @@ document.addEventListener('keydown', e => {   // Esc khi đang chọn nhiều sl
 });
 function renderSlideStrip() {
   const el = $('slideStrip');
-  if (!mode || !hasSlides(curBox())) { el.hidden = true; $('stripResizer').hidden = true; $('stripBar').hidden = true; return; }
+  if (!mode) { el.hidden = true; $('stripResizer').hidden = true; $('stripSortBtn').hidden = true; $('stripBar').hidden = true; return; }
+  if (!hasSlides(curBox())) { el.hidden = true; $('stripResizer').hidden = true; $('stripSortBtn').hidden = true; $('stripBar').hidden = false; return; }
   const b = curBox();
-  el.hidden = false; $('stripResizer').hidden = false; $('stripBar').hidden = false;
+  el.hidden = false; $('stripResizer').hidden = false; $('stripSortBtn').hidden = false; $('stripBar').hidden = false;
   el.dataset.box = String(S().active);
   el.style.setProperty('--slideAccent', b.tabBg || '');
   const refresh = () => { renderTabs(); renderBoxPanel(); updateEg(); draw(); };
@@ -7889,7 +7992,8 @@ function fallbackShotRegion(si) {
 /* ===== HỆ THỐNG HOÀN TÁC / LÀM LẠI (UNDO / REDO) VỚI CTRL+Z VÀ CTRL+Y ===== */
 const undoStack = [];
 const redoStack = [];
-const MAX_UNDO = 30;
+const MAX_UNDO = 50;
+let _histKey = '', _histTimer = 0;
 
 function snapshotProjectState() {
   if (!mode || typeof S !== 'function' || !S()) return null;
@@ -7899,6 +8003,11 @@ function snapshotProjectState() {
     active: sess.active,
     projectFont: sess.projectFont || '',
     layout: { ...sess.layout },
+    shadow: {
+      shOn: $('shOn').checked, shT: +$('shT').value, shS: +$('shS').value,
+      shB: +$('shB').value, shAng: +$('shAng').value, shDist: +$('shDist').value,
+      shCol: $('shCol').value, shPre: $('shPre').value
+    },
     boxes: sess.boxes.map(b => ({
       ...b,
       slides: b.slides ? b.slides.map(sl => ({ ...sl, shots: sl.shots.map(s => ({ ...s })) })) : undefined,
@@ -7908,11 +8017,22 @@ function snapshotProjectState() {
 }
 
 function pushHistory() {
+  _histKey = '';
+  clearTimeout(_histTimer);
   const snap = snapshotProjectState();
   if (!snap) return;
   undoStack.push(snap);
   if (undoStack.length > MAX_UNDO) undoStack.shift();
   redoStack.length = 0;
+}
+
+function pushHistoryDebounced(key, ms = 450) {
+  if (_histKey !== key) {
+    pushHistory();
+    _histKey = key;
+  }
+  clearTimeout(_histTimer);
+  _histTimer = setTimeout(() => { _histKey = ''; }, ms);
 }
 
 function restoreProjectState(snap) {
@@ -7921,6 +8041,17 @@ function restoreProjectState(snap) {
   sess.active = snap.active;
   sess.projectFont = snap.projectFont;
   sess.layout = { ...snap.layout };
+  if (snap.shadow) {
+    $('shOn').checked = !!snap.shadow.shOn;
+    shSetNum('shT', snap.shadow.shT);
+    shSetNum('shS', snap.shadow.shS);
+    shSetNum('shB', snap.shadow.shB);
+    shSetNum('shAng', snap.shadow.shAng);
+    shSetNum('shDist', snap.shadow.shDist);
+    $('shCol').value = snap.shadow.shCol;
+    $('shPre').value = snap.shadow.shPre;
+    syncShadowUI();
+  }
   sess.boxes = snap.boxes.map(b => ({
     ...b,
     slides: b.slides ? b.slides.map(sl => ({ ...sl, shots: sl.shots.map(s => ({ ...s })) })) : undefined,
@@ -7937,11 +8068,14 @@ function restoreProjectState(snap) {
   checkAll();
   renderTabs();
   renderBoxPanel();
+  renderSlideStrip();
   draw();
 }
 
 function doUndo() {
   if (!undoStack.length) return;
+  _histKey = '';
+  clearTimeout(_histTimer);
   const current = snapshotProjectState();
   if (current) redoStack.push(current);
   const prev = undoStack.pop();
@@ -7951,6 +8085,8 @@ function doUndo() {
 
 function doRedo() {
   if (!redoStack.length) return;
+  _histKey = '';
+  clearTimeout(_histTimer);
   const current = snapshotProjectState();
   if (current) undoStack.push(current);
   const next = redoStack.pop();
@@ -7958,12 +8094,65 @@ function doRedo() {
   say('stRedoDone');
 }
 
+function resetFormatAll() {
+  if (!mode || typeof S !== 'function' || !S()) return;
+  pushHistory();
+  const sess = S();
+  const prevViewMode = sess.layout.viewMode, prevFname = sess.layout.fname;
+  sess.projectFont = '';
+  sess.layout = { ...MODES[mode].defaults };
+  if (prevViewMode !== undefined) sess.layout.viewMode = prevViewMode;
+  if (prevFname !== undefined) sess.layout.fname = prevFname;
+
+  $('shOn').checked = true;
+  shSetNum('shT', 60); shSetNum('shS', 100); shSetNum('shB', 5); shSetNum('shAng', 0); shSetNum('shDist', 0);
+  $('shCol').value = '#000000'; $('shPre').value = '';
+  syncShadowUI();
+
+  const RESET_SHOT_KEYS = [
+    'font', 'devFont', 'exifFont', 'chipFont', 'noteFont', 'zoomFont',
+    'devSize', 'exifSize', 'chipSize', 'noteSize', 'zoomSize',
+    'devB', 'devI', 'devU', 'chipB', 'chipI', 'chipU', 'noteB', 'noteI', 'noteU',
+    'devBg', 'devFg', 'chipBg', 'chipFg', 'noteBg', 'noteFg',
+    'noteRot', 'noteDx', 'noteDy'
+  ];
+  const BOX_FMT_KEYS = ['titleFont', 'titleSize', 'titleB', 'titleI', 'titleU'];
+  const presets = MODES[mode].presets || [{}];
+  const resetShot = (s, si) => {
+    const pr = presets[si % presets.length] || {};
+    const fmt = { ...BASE_STYLE, ...pr };
+    RESET_SHOT_KEYS.forEach(k => {
+      if (fmt[k] !== undefined) s[k] = fmt[k];
+      else delete s[k];
+    });
+    delete s.devFgSet;
+  };
+  sess.boxes.forEach((b, bi) => {
+    const defBox = (MODES[mode].boxes && MODES[mode].boxes[bi]) || {};
+    BOX_FMT_KEYS.forEach(k => {
+      if (defBox[k] !== undefined) b[k] = defBox[k];
+      else delete b[k];
+    });
+    if (b.slides) b.slides.forEach(sl => sl.shots.forEach((s, si) => resetShot(s, si)));
+    else if (b.shots) b.shots.forEach((s, si) => resetShot(s, si));
+  });
+
+  if (typeof hideInlineFontPopup === 'function') hideInlineFontPopup();
+  loadLayout();
+  renderTabs();
+  renderBoxPanel();
+  renderSlideStrip();
+  draw();
+  say('stResetFmtDone');
+}
+$('stripResetBtn').addEventListener('click', resetFormatAll);
+
 document.addEventListener('keydown', e => {
   const isZ = e.key === 'z' || e.key === 'Z';
   const isY = e.key === 'y' || e.key === 'Y';
   if (!((e.ctrlKey || e.metaKey) && (isZ || isY))) return;
   const a = document.activeElement, tag = a && a.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || (a && a.isContentEditable)) return;
+  if (tag === 'TEXTAREA' || (a && a.isContentEditable) || (tag === 'INPUT' && !['range', 'checkbox', 'radio', 'button', 'color'].includes(a.type))) return;
   if (!$('sortModal').hidden || !$('lightbox').hidden) return;
   if (isZ && !e.shiftKey) {
     e.preventDefault();
@@ -8242,6 +8431,7 @@ function applyInlineEdit(kind, value) {
   const t2 = inlineTarget(inlineSel.field, inlineSel.si); if (!t2 || !t2.obj) return;
   const { map, obj } = t2;
   const k = map[kind];
+  pushHistoryDebounced('ifp:' + inlineSel.field + ':' + inlineSel.si + ':' + kind);
   obj[k] = (k === 'zoom' && /^\s*0\s*$/.test(value)) ? '' : value;
   if (k === 'devFg') obj.devFgSet = true;
   draw();
@@ -9262,8 +9452,8 @@ function drawSingleWatermark(box) {
     if ($('showShots').checked) { markShot(0, 0, 0, W, H, 0); ctx.drawImage(pvImg(s.img), 0, 0, W, H); }
     return true;
   }
-  const isDay = box.condition !== 'night';
-  const [tr, tg, tb] = glassOn ? edgeTint(s.img) : hexToRgb(isDay ? COND.day : COND.night);
+  const frameHex = frameColorFor(box, L);
+  const [tr, tg, tb] = glassOn ? edgeTint(s.img) : hexToRgb(frameHex);
 
   /* Các bước vẽ khung: (a) lót màu đặc — tắt kính: màu THEO ĐIỀU KIỆN (Đủ sáng be / Thiếu sáng navy); bật kính: tint từ biên ảnh;
      (b) nền ảnh phóng to + blur; (c) lớp tint bán trong suốt + sương trắng nhẹ; (d) ảnh gốc sắc nét; rồi hàng chữ trong viền dưới.
@@ -9320,8 +9510,9 @@ function drawSingleWatermark(box) {
   // Tắt kính: chữ theo màu tương phản của điều kiện (--on-day / --on-night); bật kính: đen/trắng theo màu tint như trước.
   // P45: "Màu chữ" của khung: auto (như trên) | light (#FFFFFF) | dark (#1D1D1F) — ép cả fg lẫn `dark` (bóng chữ + màu dòng thông số theo `dark`).
   const ft = L.frameText === 'light' || L.frameText === 'dark' ? L.frameText : 'auto';
-  const fg = ft === 'light' ? '#ffffff' : ft === 'dark' ? COND.onDay : glassOn ? contrastOn(hex) : (isDay ? COND.onDay : COND.onNight);
-  const dark = ft === 'light' ? false : ft === 'dark' ? true : glassOn ? fg !== '#ffffff' : isDay;
+  const isDarkText = contrastOn(hex) !== '#ffffff';
+  const fg = ft === 'light' ? '#ffffff' : ft === 'dark' ? COND.onDay : glassOn ? contrastOn(hex) : (isDarkText ? COND.onDay : COND.onNight);
+  const dark = ft === 'light' ? false : ft === 'dark' ? true : isDarkText;
   const bandTop = iy + ih, bandMid = bandTop + bottom / 2;
   ctx.save();
   ctx.textBaseline = 'alphabetic';
